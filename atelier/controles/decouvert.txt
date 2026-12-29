@@ -1,0 +1,2 @@
+1;depot;Awa;1000
+2;retrait;Awa;1001

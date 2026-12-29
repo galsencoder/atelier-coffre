@@ -1,0 +1,43 @@
+{
+  "name": "Galsen Code : Le coffre",
+  "image": "mcr.microsoft.com/devcontainers/rust:1",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [
+    4321
+  ],
+  "portsAttributes": {
+    "4321": {
+      "label": "Atelier",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "silent"
+  },
+  "postAttachCommand": {
+    "atelier": "npm start"
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "coffre/src/lib.rs"
+      ]
+    },
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer"
+      ],
+      "settings": {
+        "files.autoSave": "off",
+        "chat.disableAIFeatures": true,
+        "workbench.secondarySideBar.defaultVisibility": "hidden",
+        "git.openRepositoryInParentFolders": "never",
+        "workbench.startupEditor": "none"
+      }
+    }
+  }
+}

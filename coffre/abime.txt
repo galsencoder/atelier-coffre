@@ -1,0 +1,5 @@
+1;depot;Awa;25000
+2;depot;Modou;dix mille
+3;retrait;Fatou
+4;transfert;Khady;5000
+5;depot;Ibrahima;15000
