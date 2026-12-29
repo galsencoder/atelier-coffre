@@ -18,7 +18,10 @@ function compiler(args) {
   const { code, erreur } = cargo(["build", "--quiet", "--offline", ...args]);
   if (!code) return;
   const [titre, lieu] = premiereErreur(erreur).split("\n");
-  throw new Error(`Le compilateur refuse. ${titre} ${(lieu ?? "").trim().replace(/^-->\s*/, "Dans ")}`.trim());
+  const endroit = (lieu ?? "").trim().replace(/^-->\s*/, "");
+  // L'erreur est dans notre contrôle : il appelle une fonction de l'élève qui n'a pas encore la forme demandée.
+  if (/^src[\\/]bin[\\/]/.test(endroit)) throw new Error(`Votre fonction n'a pas encore la forme demandée : relisez son nom, ses paramètres et ce qu'elle rend. ${titre}`);
+  throw new Error(`Le compilateur refuse. ${titre}${endroit && ` Dans ${endroit}`}`);
 }
 export const compilerCoffre = () => compiler(["--manifest-path", "coffre/Cargo.toml"]);
 
